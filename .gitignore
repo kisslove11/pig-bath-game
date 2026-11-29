@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+test-results/
+playwright-report/
+# Binary GLB is restored from google-pig.glb.b64 at build time
+public/models/google-pig.glb
+assets/models/*.glb
+artifacts/*.png
+artifacts/pass-*/
+artifacts/final/
+artifacts/debug-*
+artifacts/fresh-*
+artifacts/pig-*
+artifacts/win-*
+artifacts/head-*
+artifacts/hud-*
+artifacts/overlay-*
+artifacts/full-*
+artifacts/canvas-*
+artifacts/glb-*/
