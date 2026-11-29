@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#dff3f0" />
+    <link rel="icon" href="data:," />
+    <title>给小猪洗澡 🛁</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="给小猪洗澡 3D 游戏画布"></canvas>
+
+      <section id="hud" aria-live="polite">
+        <div class="hud-cluster" id="meters">
+          <div class="meter">
+            <span class="meter-label">干净度</span>
+            <div class="meter-track"><div id="dirt-bar-fill" class="meter-fill clean"></div></div>
+            <strong id="dirt-label">0%</strong>
+          </div>
+          <div class="meter">
+            <span class="meter-label">耐心</span>
+            <div class="meter-track"><div id="patience-bar-fill" class="meter-fill patience"></div></div>
+          </div>
+        </div>
+        <div class="hud-cluster" id="top-right">
+          <div id="timer" class="chip"><span>用时</span><strong id="timer-value">00:00</strong></div>
+        </div>
+      </section>
+
+      <div id="stars" aria-hidden="true">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+
+      <div id="status-line" role="status">先涂肥皂，再搓掉泥巴，最后冲水！</div>
+
+      <div id="toolbar" role="toolbar" aria-label="洗澡工具">
+        <button type="button" data-tool="soap" class="tool active" aria-pressed="true">
+          <span class="tool-icon" aria-hidden="true">🧼</span>
+          <span class="tool-name">涂肥皂</span>
+          <kbd>1</kbd>
+        </button>
+        <button type="button" data-tool="sponge" class="tool" aria-pressed="false">
+          <span class="tool-icon" aria-hidden="true">🧽</span>
+          <span class="tool-name">搓泡泡</span>
+          <kbd>2</kbd>
+        </button>
+        <button type="button" data-tool="rinse" class="tool" aria-pressed="false">
+          <span class="tool-icon" aria-hidden="true">🚿</span>
+          <span class="tool-name">冲干净</span>
+          <kbd>3</kbd>
+        </button>
+      </div>
+
+      <div id="overlay" class="">
+        <div class="overlay-panel">
+          <div id="result-stars" aria-hidden="true"></div>
+          <h1 id="overlay-title">给小猪洗澡</h1>
+          <p id="overlay-subtitle">小猪滚了一身泥，帮它洗香香吧！</p>
+          <div id="result-time"></div>
+          <button id="overlay-action" type="button">开始洗澡</button>
+          <p class="overlay-hint">按住小猪拖动 = 使用当前工具 · 1/2/3 切换工具<br />拖空白处旋转视角 · 滚轮缩放</p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
